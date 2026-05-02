@@ -1,0 +1,66 @@
+<div class="dashboard-container">
+  <!-- Stats Cards Section - Top Row -->
+  <div class="stats-section">
+    <div class="card-container">
+      <mat-card appearance="outlined" class="stat-card">
+        <mat-card-header>
+          <mat-card-title>Nb Members</mat-card-title>
+          <mat-card-subtitle>{{ NbMembers }}</mat-card-subtitle>
+        </mat-card-header>
+      </mat-card>
+
+      <mat-card appearance="outlined" class="stat-card">
+        <mat-card-header>
+          <mat-card-title>Nb Events</mat-card-title>
+          <mat-card-subtitle>{{ NbEvents }}</mat-card-subtitle>
+        </mat-card-header>
+      </mat-card>
+
+      <mat-card appearance="outlined" class="stat-card">
+        <mat-card-header>
+          <mat-card-title>Nb Tools</mat-card-title>
+          <mat-card-subtitle>{{ NbTools }}</mat-card-subtitle>
+        </mat-card-header>
+      </mat-card>
+    </div>
+  </div>
+
+  <!-- Charts Section - Two Column Layout -->
+  <div class="charts-section">
+    <div class="chart-wrapper pie-chart">
+      <h3 class="chart-title">Member Distribution</h3>
+      <canvas
+        baseChart
+        [type]="'pie'"
+        [datasets]="chartDataPie"
+        [labels]="chartLabelsPie"
+        [options]="chartOptionsPie"
+      >
+      </canvas>
+    </div>
+
+    <div class="chart-wrapper line-chart">
+      <h3 class="chart-title">Events per Member</h3>
+      <canvas
+        baseChart
+        [type]="'line'"
+        [datasets]="chartDataLine"
+        [labels]="chartLabelsLine"
+        [options]="chartOptionsLine"
+      >
+      </canvas>
+    </div>
+
+    <div class="chart-wrapper line-chart">
+      <h3 class="chart-title">Event Distribution</h3>
+      <canvas
+        baseChart
+        [type]="'doughnut'"
+        [datasets]="chartDataDoughnut"
+        [labels]="chartLabelsDoughnut"
+        [options]="chartOptionsDoughnut"
+      >
+      </canvas>
+    </div>
+  </div>
+</div>
